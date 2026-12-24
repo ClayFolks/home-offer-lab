@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "note": "Illustrative homebuyer scenarios with typical asking prices, rents, and local effective property-tax rates. Figures are rounded estimates for exploration, not quotes or advice.",
+  "presets": [
+    {
+      "id": "sterling-nova",
+      "name": "Sterling / Northern VA",
+      "region": "Loudoun County, Virginia",
+      "blurb": "Townhome near the Dulles corridor. Higher prices, moderate property tax, HOA common.",
+      "scenario": {
+        "homePrice": 675000,
+        "downPaymentPct": 10,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.89,
+        "hoaMonthly": 75,
+        "insuranceAnnual": 1650,
+        "maintenancePct": 1,
+        "closingCostPct": 3,
+        "monthlyRent": 2850,
+        "rentGrowthPct": 3.5,
+        "appreciationPct": 3.2,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "austin",
+      "name": "Austin, TX",
+      "region": "Travis County, Texas",
+      "blurb": "Post-boom pricing with high Texas property taxes and softer rents.",
+      "scenario": {
+        "homePrice": 540000,
+        "downPaymentPct": 10,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 1.68,
+        "hoaMonthly": 35,
+        "insuranceAnnual": 2900,
+        "maintenancePct": 1,
+        "closingCostPct": 2.5,
+        "monthlyRent": 2200,
+        "rentGrowthPct": 2.5,
+        "appreciationPct": 2.5,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle, WA",
+      "region": "King County, Washington",
+      "blurb": "Expensive starter home, low property-tax rate, strong long-run appreciation.",
+      "scenario": {
+        "homePrice": 850000,
+        "downPaymentPct": 15,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.84,
+        "hoaMonthly": 0,
+        "insuranceAnnual": 1500,
+        "maintenancePct": 1,
+        "closingCostPct": 2.5,
+        "monthlyRent": 3100,
+        "rentGrowthPct": 3.5,
+        "appreciationPct": 3.5,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago, IL",
+      "region": "Cook County, Illinois",
+      "blurb": "Lower purchase price offset by one of the higher effective property-tax rates.",
+      "scenario": {
+        "homePrice": 365000,
+        "downPaymentPct": 10,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 1.92,
+        "hoaMonthly": 150,
+        "insuranceAnnual": 1700,
+        "maintenancePct": 1.2,
+        "closingCostPct": 3,
+        "monthlyRent": 2100,
+        "rentGrowthPct": 3,
+        "appreciationPct": 2.8,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "raleigh",
+      "name": "Raleigh, NC",
+      "region": "Wake County, North Carolina",
+      "blurb": "Growing Sun Belt market with modest prices and low property taxes.",
+      "scenario": {
+        "homePrice": 440000,
+        "downPaymentPct": 10,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.63,
+        "hoaMonthly": 40,
+        "insuranceAnnual": 1600,
+        "maintenancePct": 1,
+        "closingCostPct": 2.5,
+        "monthlyRent": 1900,
+        "rentGrowthPct": 3.2,
+        "appreciationPct": 3.3,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "rate-drop-refi",
+      "name": "Rate-Drop Refinance",
+      "region": "Stress test",
+      "blurb": "Buy at 7.1% with 5% down, then refinance in year 4 at 5.2% over a fresh 30-year term.",
+      "scenario": {
+        "homePrice": 675000,
+        "downPaymentPct": 5,
+        "mortgageRate": 7.1,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.89,
+        "hoaMonthly": 75,
+        "insuranceAnnual": 1650,
+        "maintenancePct": 1,
+        "closingCostPct": 3,
+        "monthlyRent": 2850,
+        "rentGrowthPct": 3.5,
+        "appreciationPct": 3.2,
+        "investmentReturnPct": 6,
+        "refiEnabled": true,
+        "refiYear": 4,
+        "refiRate": 5.2,
+        "refiCostPct": 2,
+        "refiTermYears": 30
+      }
+    },
+    {
+      "id": "twenty-down",
+      "name": "20% Down, No PMI",
+      "region": "Stress test",
+      "blurb": "Same Sterling home with 20% down: no PMI, smaller loan, more cash tied up.",
+      "scenario": {
+        "homePrice": 675000,
+        "downPaymentPct": 20,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.89,
+        "hoaMonthly": 75,
+        "insuranceAnnual": 1650,
+        "maintenancePct": 1,
+        "closingCostPct": 3,
+        "monthlyRent": 2850,
+        "rentGrowthPct": 3.5,
+        "appreciationPct": 3.2,
+        "investmentReturnPct": 6
+      }
+    },
+    {
+      "id": "short-stay",
+      "name": "Short Stay (sell in 5 yrs)",
+      "region": "Stress test",
+      "blurb": "Plan to move within five years: closing and selling costs weigh heavily on buying.",
+      "scenario": {
+        "homePrice": 675000,
+        "downPaymentPct": 10,
+        "mortgageRate": 6.4,
+        "loanTermYears": 30,
+        "propertyTaxRate": 0.89,
+        "hoaMonthly": 75,
+        "insuranceAnnual": 1650,
+        "maintenancePct": 1,
+        "closingCostPct": 3,
+        "monthlyRent": 2850,
+        "rentGrowthPct": 3.5,
+        "appreciationPct": 3.2,
+        "investmentReturnPct": 6,
+        "horizonYears": 5
+      }
+    }
+  ]
+}
