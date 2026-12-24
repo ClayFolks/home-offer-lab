@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home Offer Lab — Rent vs. Buy Stress Tester</title>
+  <meta name="description" content="Compare renting vs. buying over 5–30 years with amortization, PMI, property taxes, HOA, maintenance, and refinance stress tests.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Home Offer Lab</h1>
+        <p class="tagline">Rent vs. Buy &amp; Mortgage Stress Tester</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="presets" aria-label="Scenario presets">
+      <span class="presets-label">Presets</span>
+      <div id="presetChips" class="chips" role="list"></div>
+    </section>
+
+    <section class="kpis" aria-label="Key results">
+      <article class="kpi">
+        <p class="kpi-label">Monthly Ownership Cost</p>
+        <p class="kpi-value" id="kpiMonthly">—</p>
+        <p class="kpi-sub" id="kpiMonthlySub">P&amp;I + tax + insurance + HOA + PMI + maintenance</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Break-Even Year</p>
+        <p class="kpi-value" id="kpiBreakEven">—</p>
+        <p class="kpi-sub" id="kpiBreakEvenSub">When buying pulls ahead of renting + investing</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Net Worth Advantage</p>
+        <p class="kpi-value" id="kpiAdvantage">—</p>
+        <p class="kpi-sub" id="kpiAdvantageSub">Buy vs. rent + invest at horizon</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">Total Interest Paid</p>
+        <p class="kpi-value" id="kpiInterest">—</p>
+        <p class="kpi-sub" id="kpiInterestSub">Over the selected horizon</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <aside class="panel controls" aria-label="Scenario inputs">
+        <div class="panel-head">
+          <h2>Scenario</h2>
+          <button id="resetBtn" class="link-btn" type="button">Reset</button>
+        </div>
+
+        <fieldset>
+          <legend>The home &amp; loan</legend>
+          <div class="field" data-key="homePrice"></div>
+          <div class="field" data-key="downPaymentPct"></div>
+          <div class="field" data-key="mortgageRate"></div>
+          <div class="field field-seg" data-key="loanTermYears">
+            <label>Loan term</label>
+            <div class="segmented" role="radiogroup" aria-label="Loan term">
+              <button type="button" data-term="15" role="radio">15 yr</button>
+              <button type="button" data-term="20" role="radio">20 yr</button>
+              <button type="button" data-term="30" role="radio">30 yr</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ownership costs</legend>
+          <div class="field" data-key="propertyTaxRate"></div>
+          <div class="field" data-key="hoaMonthly"></div>
+          <div class="field" data-key="insuranceAnnual"></div>
+          <div class="field" data-key="maintenancePct"></div>
+          <div class="field" data-key="pmiRatePct"></div>
+          <div class="field" data-key="closingCostPct"></div>
+          <div class="field" data-key="sellingCostPct"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Renting &amp; investing</legend>
+          <div class="field" data-key="monthlyRent"></div>
+          <div class="field" data-key="rentGrowthPct"></div>
+          <div class="field" data-key="appreciationPct"></div>
+          <div class="field" data-key="investmentReturnPct"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Time horizon &amp; taxes</legend>
+          <div class="field" data-key="horizonYears"></div>
+          <div class="field" data-key="marginalTaxRatePct"></div>
+          <label class="switch-row">
+            <input type="checkbox" id="itemizeDeductions">
+            <span class="switch" aria-hidden="true"></span>
+            <span>Itemize mortgage interest &amp; property tax</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="refi">
+          <legend>Rate drop / refinance</legend>
+          <label class="switch-row">
+            <input type="checkbox" id="refiEnabled">
+            <span class="switch" aria-hidden="true"></span>
+            <span>Stress-test a refinance</span>
+          </label>
+          <div id="refiFields" class="refi-fields" hidden>
+            <div class="field" data-key="refiYear"></div>
+            <div class="field" data-key="refiRate"></div>
+            <div class="field" data-key="refiCostPct"></div>
+            <div class="field field-seg" data-key="refiTermYears">
+              <label>New loan term</label>
+              <div class="segmented" role="radiogroup" aria-label="Refinance term">
+                <button type="button" data-refiterm="15" role="radio">15 yr</button>
+                <button type="button" data-refiterm="30" role="radio">30 yr</button>
+              </div>
+            </div>
+            <p id="refiNote" class="note"></p>
+          </div>
+        </fieldset>
+
+        <div class="io-row">
+          <button id="exportBtn" class="btn" type="button">Export JSON</button>
+          <button id="importBtn" class="btn" type="button">Import JSON</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p id="ioStatus" class="note" role="status"></p>
+      </aside>
+
+      <div class="results">
+        <section class="panel verdict" id="verdictPanel">
+          <p id="verdictText" class="verdict-text"></p>
+          <p id="pmiText" class="note"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Net Worth: Buy vs. Rent + Invest</h2>
+            <div class="legend">
+              <span><i class="dot buy"></i>Buy</span>
+              <span><i class="dot rent"></i>Rent + invest</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="nwChart" height="340" aria-label="Net worth comparison chart" role="img"></canvas>
+            <div id="chartTip" class="chart-tip" hidden></div>
+          </div>
+          <p class="note">Buyer net worth = home value − selling costs − loan balance + invested savings. Renter net worth = down payment and closing costs invested, plus any monthly savings invested.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Monthly Payment Breakdown</h2>
+            <span class="muted" id="breakdownTotal"></span>
+          </div>
+          <div id="stackBar" class="stack-bar" role="img" aria-label="Monthly payment breakdown"></div>
+          <ul id="stackLegend" class="stack-legend"></ul>
+          <div class="rent-compare">
+            <span>Equivalent rent today</span>
+            <strong id="rentCompare"></strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Year-by-Year Amortization &amp; Equity</h2>
+            <button id="tableToggle" class="btn small" type="button" aria-expanded="true" aria-controls="tableWrap">Hide table</button>
+          </div>
+          <div id="tableWrap" class="table-wrap">
+            <table id="amortTable">
+              <thead>
+                <tr>
+                  <th>Year</th><th>Home value</th><th>Loan balance</th><th>Equity</th><th>LTV</th>
+                  <th>Interest</th><th>Principal</th><th>Own / mo</th><th>Rent / mo</th>
+                  <th>Buy net worth</th><th>Rent net worth</th><th>Advantage</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Cost &amp; Tax Benchmarks</h2>
+          <div id="benchmarks" class="bench-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Estimates for education only, not financial advice. · Copyright (c) 2026 ClayFolks · MIT License</p>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

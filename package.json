@@ -1,0 +1,21 @@
+{
+  "name": "home-offer-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare renting vs. buying over 5-30 years with amortization, PMI, property taxes, HOA, maintenance, and refinance stress tests.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/home-offer-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/home-offer-lab.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

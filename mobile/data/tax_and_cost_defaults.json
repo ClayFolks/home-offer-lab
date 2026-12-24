@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "defaults": {
+    "homePrice": 675000,
+    "downPaymentPct": 10,
+    "mortgageRate": 6.4,
+    "loanTermYears": 30,
+    "propertyTaxRate": 0.89,
+    "hoaMonthly": 75,
+    "insuranceAnnual": 1650,
+    "maintenancePct": 1,
+    "closingCostPct": 3,
+    "sellingCostPct": 6,
+    "monthlyRent": 2850,
+    "rentGrowthPct": 3.5,
+    "appreciationPct": 3.2,
+    "investmentReturnPct": 6,
+    "inflationPct": 2.5,
+    "pmiRatePct": 0.6,
+    "horizonYears": 30,
+    "marginalTaxRatePct": 24,
+    "itemizeDeductions": true,
+    "investmentTaxDragPct": 15,
+    "refiEnabled": false,
+    "refiYear": 5,
+    "refiRate": 5,
+    "refiCostPct": 2,
+    "refiTermYears": 30
+  },
+  "benchmarks": {
+    "pmi": {
+      "note": "Typical annual PMI as a percent of the loan, by down payment and credit tier. PMI is required below 20% down and auto-terminates at 78% LTV of the original value.",
+      "byDownPayment": [
+        {
+          "downPaymentPct": 3,
+          "excellent": 0.58,
+          "good": 0.85,
+          "fair": 1.35
+        },
+        {
+          "downPaymentPct": 5,
+          "excellent": 0.41,
+          "good": 0.66,
+          "fair": 1.05
+        },
+        {
+          "downPaymentPct": 10,
+          "excellent": 0.3,
+          "good": 0.46,
+          "fair": 0.75
+        },
+        {
+          "downPaymentPct": 15,
+          "excellent": 0.19,
+          "good": 0.28,
+          "fair": 0.45
+        }
+      ],
+      "autoTerminationLTV": 78,
+      "borrowerCancellationLTV": 80
+    },
+    "maintenance": {
+      "typicalAnnualPctOfValue": 1,
+      "rangePct": [
+        0.5,
+        2
+      ],
+      "olderHomePct": 2
+    },
+    "closingCosts": {
+      "buyerPctRange": [
+        2,
+        5
+      ],
+      "typicalPct": 3
+    },
+    "sellingCosts": {
+      "typicalPct": 6,
+      "rangePct": [
+        5,
+        8
+      ]
+    },
+    "insurance": {
+      "nationalAverageAnnual": 2400,
+      "note": "Varies widely by state, coverage, and catastrophe exposure."
+    },
+    "propertyTaxEffectiveRates": [
+      {
+        "area": "Loudoun County, VA",
+        "ratePct": 0.89
+      },
+      {
+        "area": "Travis County, TX",
+        "ratePct": 1.68
+      },
+      {
+        "area": "King County, WA",
+        "ratePct": 0.84
+      },
+      {
+        "area": "Cook County, IL",
+        "ratePct": 1.92
+      },
+      {
+        "area": "Wake County, NC",
+        "ratePct": 0.63
+      },
+      {
+        "area": "U.S. median (approx.)",
+        "ratePct": 1
+      }
+    ],
+    "assumptions": {
+      "inflationPct": 2.5,
+      "investmentTaxDragPct": 15,
+      "marginalTaxRatePct": 24,
+      "note": "Investment gains are reduced by the tax-drag percentage. Mortgage interest and property tax are deductible at the marginal rate when itemizing is on."
+    }
+  }
+}

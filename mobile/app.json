@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Home Offer Lab",
+    "slug": "home-offer-lab",
+    "version": "1.0.0",
+    "description": "Compare renting vs. buying over 5–30 years with amortization, PMI, property taxes, HOA, maintenance, and refinance stress tests. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b1220"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.homeofferlab"
+    },
+    "android": {
+      "package": "com.clayfolks.homeofferlab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0b1220"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
