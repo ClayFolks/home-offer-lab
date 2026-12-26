@@ -1,12 +1,14 @@
 // Made by Farbod Yekta.
 /* Home Offer Lab service worker: app shell cache-first, JSON data network-first with cache fallback. */
-const VERSION = "home-offer-lab-v1";
+const VERSION = "home-offer-lab-v2";
 const SHELL = [
   "./",
   "index.html",
   "styles.css",
   "calc.js",
   "app.js",
+  "license-core.js",
+  "pro-gate.js",
   "data/presets.json",
   "data/tax_and_cost_defaults.json",
   "manifest.webmanifest",
