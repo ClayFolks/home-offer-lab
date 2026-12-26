@@ -45,6 +45,58 @@
   var lastResult = null;
   var controls = {};
 
+  // ---------- ClayFolks Pro gate ----------
+  var pro = null;
+  var FREE_PRESETS = ["sterling-nova", "austin"];
+  function isPro() { return Boolean(pro && pro.isUnlocked()); }
+  function needPro(name) { return pro ? pro.requirePro(name) : false; }
+  function gatePanel(host, title, text) {
+    if (!host || !window.ClayFolksGate) return;
+    if (isPro()) window.ClayFolksGate.removeOverlay(host);
+    else window.ClayFolksGate.overlay(host, title, text);
+  }
+  function applyProGating() {
+    var locked = !isPro();
+    // Refinance stress test
+    var refi = document.querySelector("fieldset.refi");
+    if (refi) {
+      var lg = refi.querySelector("legend");
+      window.ClayFolksGate && window.ClayFolksGate.markTab(lg, locked);
+      $("refiEnabled").disabled = locked;
+      if (locked) {
+        $("refiFields").hidden = true;
+        if (!refi.querySelector(".cf-pro-note")) {
+          var n = document.createElement("p");
+          n.className = "note cf-pro-note";
+          n.innerHTML = 'Refinance stress tests are a Pro feature. <button type="button" class="cf-unlock-btn" data-cf-pro-open>Unlock Pro</button>';
+          refi.appendChild(n);
+        }
+      } else {
+        var note = refi.querySelector(".cf-pro-note");
+        if (note) note.remove();
+        $("refiFields").hidden = !state.refiEnabled;
+      }
+    }
+    // Presets beyond the 2 free ones
+    document.querySelectorAll("#presetChips .chip").forEach(function (c) {
+      var l = locked && FREE_PRESETS.indexOf(c.dataset.id) === -1;
+      window.ClayFolksGate && window.ClayFolksGate.markTab(c, l);
+      c.classList.toggle("cf-locked-item", l);
+    });
+    // Year-by-year table
+    var tablePanel = $("amortTable") && $("amortTable").closest("section");
+    gatePanel(tablePanel, "Year-by-Year Amortization & Equity", "See every year of home value, loan balance, equity, LTV, interest, principal and net worth with Pro.");
+    // Benchmarks
+    var bench = $("benchmarks") && $("benchmarks").closest("section");
+    gatePanel(bench, "Cost & Tax Benchmarks", "Compare PMI by down payment and property-tax benchmarks with Pro.");
+    // Export / import
+    ["exportBtn", "importBtn"].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      window.ClayFolksGate && window.ClayFolksGate.markTab(b, locked);
+    });
+  }
+
   var $ = function (id) { return document.getElementById(id); };
 
   var usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -118,7 +170,10 @@
       b.addEventListener("click", function () { setValue("refiTermYears", Number(b.dataset.refiterm), true); });
     });
     $("itemizeDeductions").addEventListener("change", function (e) { setValue("itemizeDeductions", e.target.checked, true); });
-    $("refiEnabled").addEventListener("change", function (e) { setValue("refiEnabled", e.target.checked, true); });
+    $("refiEnabled").addEventListener("change", function (e) {
+      if (!isPro()) { e.target.checked = false; needPro("Refinance stress test"); return; }
+      setValue("refiEnabled", e.target.checked, true);
+    });
   }
 
   function setValue(key, value, fromUser) {
@@ -175,6 +230,7 @@
   function applyPreset(id) {
     var p = presets.find(function (x) { return x.id === id; });
     if (!p) return;
+    if (!isPro() && FREE_PRESETS.indexOf(id) === -1) { needPro("The " + p.name + " preset"); return; }
     state = Calc.normalizeScenario(p.scenario || {}, baseDefaults()).scenario;
     activePreset = id;
     update();
@@ -480,6 +536,7 @@
   function setStatus(msg) { $("ioStatus").textContent = msg || ""; }
 
   function exportJSON() {
+    if (!isPro()) { needPro("Export JSON"); return; }
     var payload = {
       app: "home-offer-lab",
       version: 1,
@@ -498,6 +555,7 @@
   }
 
   function importJSON(file) {
+    if (!isPro()) { needPro("Import JSON"); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -529,15 +587,35 @@
   function update() {
     syncControls();
     markActivePreset();
-    lastResult = Calc.simulate(state);
+    var simState = state;
+    if (!isPro() && state.refiEnabled) { simState = Object.assign({}, state, { refiEnabled: false }); }
+    lastResult = Calc.simulate(simState);
     renderKPIs(lastResult);
     renderBreakdown(lastResult);
     renderTable(lastResult);
     drawChart(lastResult);
+    applyProGating();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ scenario: state, preset: activePreset })); } catch (e) { /* ignore */ }
   }
 
+  function initPro() {
+    if (window.ClayFolksPro && window.ClayFolksProConfig) {
+      var cfg = window.ClayFolksProConfig;
+      pro = window.ClayFolksPro.init({
+        app: cfg.slug,
+        buyBundleUrl: cfg.buyBundleUrl,
+        buyAllUrl: cfg.buyAllUrl,
+        mount: ".top-actions",
+        freeLabel: "Free Mode",
+        onChange: function () { update(); }
+      });
+      var slot = pro.badge;
+      if (slot && slot.parentNode && slot.parentNode.firstChild !== slot) slot.parentNode.insertBefore(slot, slot.parentNode.firstChild);
+    }
+  }
+
   function init() {
+    initPro();
     buildControls();
     var savedTheme = null;
     try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
