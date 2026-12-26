@@ -11,6 +11,7 @@
  *   <script>
  *     var pro = ClayFolksPro.init({
  *       app: 'soundscape-mixer',              // slug or 3-letter code
+ *       buyAppUrl: 'https://payhip.com/b/i6dlO',    // $4.99 Home Offer Lab Pro license
  *       buyBundleUrl: 'https://payhip.com/b/SZ2GI', // $24.99 Bundle 2 (10 new apps)
  *       buyAllUrl: 'https://payhip.com/b/YYYY',   // $29.99 All-Access Pass
  *       mount: '#pro-slot',                   // optional element for the status badge + Unlock Pro button
@@ -144,7 +145,7 @@
     '.cfp-modal p{margin:.35em 0}',
     '.cfp-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700}',
     '.cfp-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#cbd5e1;font-size:22px;cursor:pointer;line-height:1}',
-    '.cfp-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}',
+    '.cfp-plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}',
     '.cfp-plan{display:block;text-decoration:none;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:12px;color:#e2e8f0;background:rgba(30,41,59,.7)}',
     '.cfp-plan strong{display:block;font-size:18px;color:#fff}',
     '.cfp-plan span{font-size:12px;color:#cbd5e1}',
@@ -178,6 +179,7 @@
     var doc = document;
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
+    var buyApp = opts.buyAppUrl || 'https://payhip.com/b/i6dlO'; // $4.99 Home Offer Lab Pro license
     var buyBundle = opts.buyBundleUrl || 'https://payhip.com/b/SZ2GI';
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
     var lastFocus = null;
@@ -198,8 +200,9 @@
         '<h2 id="' + titleId + '">Unlock Pro · ' + esc(ctl.app.name) + '</h2>' +
         '<p class="cfp-status" data-cfp="status"></p>' +
         '<div class="cfp-plans">' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-app" target="_blank" rel="noopener noreferrer" href="' + esc(buyApp) + '"><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license</span></a>' +
           '<a class="cfp-plan" data-cfp="buy-bundle" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundle) + '"><strong>$24.99</strong><span>Bundle 2 · 10 new apps</span></a>' +
-          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
           '<label for="cfp-key-' + ctl.app.slug + '">License key</label>' +
@@ -384,6 +387,7 @@
     "slug": "home-offer-lab",
     "code": "HOL",
     "appName": "Home Offer Lab",
+    "buyAppUrl": "https://payhip.com/b/i6dlO",
     "buyBundleUrl": "https://payhip.com/b/SZ2GI",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };

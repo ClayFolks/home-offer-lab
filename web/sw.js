@@ -1,6 +1,6 @@
 // Made by Farbod Yekta.
 /* Home Offer Lab service worker: app shell cache-first, JSON data network-first with cache fallback. */
-const VERSION = "home-offer-lab-v2";
+const VERSION = "home-offer-lab-v3";
 const SHELL = [
   "./",
   "index.html",
